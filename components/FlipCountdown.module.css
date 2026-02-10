@@ -1,0 +1,252 @@
+/* Flip Clock - Rustic Folk Theme */
+
+@font-face {
+  font-family: 'Blantela';
+  src: url('/fonts/Blantela.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.flipClock {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.flipUnit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flipUnitInner {
+  display: flex;
+  gap: 6px;
+}
+
+.flipLabel {
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* ===== FLIP CONTAINER - Dark wood ===== */
+.flipContainer {
+  position: relative;
+  width: 60px;
+  height: 90px;
+  perspective: 500px;
+  border-radius: 8px;
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.5),
+    0 10px 30px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(184, 150, 62, 0.2);
+  font-family: 'Kogaion', 'Playfair Display', Georgia, serif;
+  font-size: 62px;
+  font-weight: normal;
+  line-height: 90px;
+}
+
+/* ===== STATIC BACKGROUNDS - Dark walnut wood ===== */
+.staticTop,
+.staticBottom {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  text-align: center;
+  z-index: 1;
+}
+
+.staticTop {
+  top: 0;
+  background: linear-gradient(180deg, #3B2314 0%, #2F1B10 100%);
+  border-radius: 8px 8px 0 0;
+  border-bottom: 1px solid #1A0E08;
+}
+
+.staticTop span {
+  display: block;
+  color: #D4B86A;
+  transform: translateY(-2px);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.staticBottom {
+  bottom: 0;
+  background: linear-gradient(180deg, #281508 0%, #1E0F05 100%);
+  border-radius: 0 0 8px 8px;
+}
+
+.staticBottom span {
+  display: block;
+  color: #B8963E;
+  transform: translateY(calc(-50% - 2px));
+  line-height: 90px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== ANIMATED CARDS ===== */
+.animatedTop,
+.animatedBottom {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  text-align: center;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.animatedTop {
+  top: 0;
+  background: linear-gradient(180deg, #3B2314 0%, #2F1B10 100%);
+  border-radius: 8px 8px 0 0;
+  transform-origin: 50% 100%;
+  z-index: 4;
+  border-bottom: 1px solid #1A0E08;
+}
+
+.animatedTop span {
+  display: block;
+  color: #D4B86A;
+  transform: translateY(-2px);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.animatedBottom {
+  bottom: 0;
+  background: linear-gradient(180deg, #281508 0%, #1E0F05 100%);
+  border-radius: 0 0 8px 8px;
+  transform-origin: 50% 0%;
+  transform: rotateX(90deg);
+  z-index: 3;
+}
+
+.animatedBottom span {
+  display: block;
+  color: #B8963E;
+  transform: translateY(calc(-50% - 2px));
+  line-height: 90px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== FLIP ANIMATIONS ===== */
+.flipTop {
+  animation: flipTopDown 0.3s cubic-bezier(0.37, 0.01, 0.94, 0.35) forwards;
+}
+
+@keyframes flipTopDown {
+  0% { transform: rotateX(0deg); }
+  100% { transform: rotateX(-90deg); }
+}
+
+.flipBottom {
+  animation: flipBottomUp 0.3s 0.3s cubic-bezier(0.15, 0.45, 0.28, 1) forwards;
+}
+
+@keyframes flipBottomUp {
+  0% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+/* ===== SHADOWS FOR DEPTH ===== */
+.animatedTop::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flipTop::after {
+  animation: shadowIn 0.3s ease-in forwards;
+}
+
+@keyframes shadowIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.animatedBottom::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, transparent 100%);
+  opacity: 1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flipBottom::before {
+  animation: shadowOut 0.3s 0.3s ease-out forwards;
+}
+
+@keyframes shadowOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .flipClock {
+    gap: 8px;
+  }
+
+  .flipContainer {
+    width: 32px;
+    height: 48px;
+    font-size: 32px;
+    line-height: 48px;
+    border-radius: 5px;
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.4),
+      0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .staticTop,
+  .animatedTop {
+    border-radius: 5px 5px 0 0;
+  }
+
+  .staticBottom,
+  .animatedBottom {
+    border-radius: 0 0 5px 5px;
+  }
+
+  .staticTop span,
+  .animatedTop span {
+    transform: translateY(-1px);
+  }
+
+  .staticBottom span,
+  .animatedBottom span {
+    line-height: 48px;
+    transform: translateY(calc(-50% - 1px));
+  }
+
+  .flipUnitInner {
+    gap: 3px;
+  }
+
+  .flipLabel {
+    font-size: 8px;
+    margin-top: 8px;
+    letter-spacing: 0.15em;
+  }
+}

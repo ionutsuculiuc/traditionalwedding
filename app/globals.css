@@ -1,8 +1,33 @@
 @import "tailwindcss";
 
+/* ═══════ KOGAION FONT ═══════ */
+@font-face {
+  font-family: 'Kogaion';
+  src: url('/fonts/kogaion.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAF6ED;
+  --foreground: #2C1810;
+
+  /* Folk palette */
+  --linen: #FAF6ED;
+  --linen-dark: #F0E8D8;
+  --wood: #2C1810;
+  --wood-light: #5C3A1E;
+  --folk-red: #8B1A1A;
+  --folk-red-light: #A62626;
+  --folk-red-dark: #6B1010;
+  --wheat: #B8963E;
+  --wheat-light: #D4B86A;
+  --wheat-dark: #8A6F2E;
+  --forest: #3D6B35;
+  --forest-light: #4D8542;
+  --clay: #9C6B3C;
+  --clay-light: #C4956A;
 }
 
 @theme inline {
@@ -10,17 +35,66 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-kogaion: 'Kogaion', 'Playfair Display', Georgia, serif;
+  --color-linen: var(--linen);
+  --color-linen-dark: var(--linen-dark);
+  --color-wood: var(--wood);
+  --color-wood-light: var(--wood-light);
+  --color-folk-red: var(--folk-red);
+  --color-folk-red-light: var(--folk-red-light);
+  --color-folk-red-dark: var(--folk-red-dark);
+  --color-wheat: var(--wheat);
+  --color-wheat-light: var(--wheat-light);
+  --color-wheat-dark: var(--wheat-dark);
+  --color-forest: var(--forest);
+  --color-forest-light: var(--forest-light);
+  --color-clay: var(--clay);
+  --color-clay-light: var(--clay-light);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  position: relative;
+}
+
+/* ═══════ FONT CLASSES ═══════ */
+.font-kogaion {
+  font-family: 'Kogaion', 'Playfair Display', Georgia, serif;
+}
+
+/* ═══════ TRADITIONAL ROMANIAN CROSS-STITCH BORDER ═══════ */
+/*
+  Authentic Romanian embroidery border pattern using SVG data URI.
+  Diamond chain (lant de romburi) with interior crosses - classic motif.
+*/
+.traditional-border {
+  height: 24px;
+  background-repeat: repeat-x;
+  background-size: 48px 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3C!-- Row 0 --%3E%3Crect x='12' y='0' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='33' y='0' width='3' height='3' fill='%238B1A1A'/%3E%3C!-- Row 1 --%3E%3Crect x='9' y='3' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='15' y='3' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='30' y='3' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='36' y='3' width='3' height='3' fill='%238B1A1A'/%3E%3C!-- Row 2 --%3E%3Crect x='6' y='6' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='12' y='6' width='3' height='3' fill='%233D6B35'/%3E%3Crect x='18' y='6' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='27' y='6' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='33' y='6' width='3' height='3' fill='%233D6B35'/%3E%3Crect x='39' y='6' width='3' height='3' fill='%238B1A1A'/%3E%3C!-- Row 3 - middle --%3E%3Crect x='3' y='9' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='9' y='9' width='3' height='3' fill='%233D6B35'/%3E%3Crect x='15' y='9' width='3' height='3' fill='%233D6B35'/%3E%3Crect x='21' y='9' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='24' y='9' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='30' y='9' width='3' height='3' fill='%233D6B35'/%3E%3Crect x='36' y='9' width='3' height='3' fill='%233D6B35'/%3E%3Crect x='42' y='9' width='3' height='3' fill='%238B1A1A'/%3E%3C!-- Row 4 --%3E%3Crect x='6' y='12' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='12' y='12' width='3' height='3' fill='%233D6B35'/%3E%3Crect x='18' y='12' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='27' y='12' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='33' y='12' width='3' height='3' fill='%233D6B35'/%3E%3Crect x='39' y='12' width='3' height='3' fill='%238B1A1A'/%3E%3C!-- Row 5 --%3E%3Crect x='9' y='15' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='15' y='15' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='30' y='15' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='36' y='15' width='3' height='3' fill='%238B1A1A'/%3E%3C!-- Row 6 --%3E%3Crect x='12' y='18' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='33' y='18' width='3' height='3' fill='%238B1A1A'/%3E%3C!-- Small crosses between diamonds --%3E%3Crect x='0' y='9' width='3' height='3' fill='%23B8963E'/%3E%3Crect x='45' y='9' width='3' height='3' fill='%23B8963E'/%3E%3Crect x='21' y='0' width='3' height='3' fill='%23B8963E'/%3E%3Crect x='21' y='18' width='3' height='3' fill='%23B8963E'/%3E%3Crect x='24' y='0' width='3' height='3' fill='%23B8963E'/%3E%3Crect x='24' y='18' width='3' height='3' fill='%23B8963E'/%3E%3C/svg%3E");
+}
+
+/* Smaller border variant */
+.traditional-border-sm {
+  height: 12px;
+  background-repeat: repeat-x;
+  background-size: 24px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Crect x='6' y='0' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='16' y='0' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='4' y='2' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='8' y='2' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='14' y='2' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='18' y='2' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='2' y='4' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='6' y='4' width='2' height='2' fill='%233D6B35'/%3E%3Crect x='10' y='4' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='12' y='4' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='16' y='4' width='2' height='2' fill='%233D6B35'/%3E%3Crect x='20' y='4' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='4' y='6' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='8' y='6' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='14' y='6' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='18' y='6' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='6' y='8' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='16' y='8' width='2' height='2' fill='%238B1A1A'/%3E%3Crect x='0' y='4' width='2' height='2' fill='%23B8963E'/%3E%3Crect x='22' y='4' width='2' height='2' fill='%23B8963E'/%3E%3Crect x='11' y='0' width='2' height='2' fill='%23B8963E'/%3E%3Crect x='11' y='8' width='2' height='2' fill='%23B8963E'/%3E%3C/svg%3E");
+}
+
+/* Light version for dark backgrounds */
+.traditional-border-light {
+  height: 24px;
+  background-repeat: repeat-x;
+  background-size: 48px 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Crect x='12' y='0' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='33' y='0' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='9' y='3' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='15' y='3' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='30' y='3' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='36' y='3' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='6' y='6' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='12' y='6' width='3' height='3' fill='%234D8542'/%3E%3Crect x='18' y='6' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='27' y='6' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='33' y='6' width='3' height='3' fill='%234D8542'/%3E%3Crect x='39' y='6' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='3' y='9' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='9' y='9' width='3' height='3' fill='%234D8542'/%3E%3Crect x='15' y='9' width='3' height='3' fill='%234D8542'/%3E%3Crect x='21' y='9' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='24' y='9' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='30' y='9' width='3' height='3' fill='%234D8542'/%3E%3Crect x='36' y='9' width='3' height='3' fill='%234D8542'/%3E%3Crect x='42' y='9' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='6' y='12' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='12' y='12' width='3' height='3' fill='%234D8542'/%3E%3Crect x='18' y='12' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='27' y='12' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='33' y='12' width='3' height='3' fill='%234D8542'/%3E%3Crect x='39' y='12' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='9' y='15' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='15' y='15' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='30' y='15' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='36' y='15' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='12' y='18' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='33' y='18' width='3' height='3' fill='%23D4B86A'/%3E%3Crect x='0' y='9' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='45' y='9' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='21' y='0' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='21' y='18' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='24' y='0' width='3' height='3' fill='%238B1A1A'/%3E%3Crect x='24' y='18' width='3' height='3' fill='%238B1A1A'/%3E%3C/svg%3E");
 }
